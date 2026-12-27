@@ -30,6 +30,8 @@ Keep the test suite small and give new contributors a short guide.
 - [x] Define the hardcoded table structure and the data model.
 - [ ] Build the backend API for listing, adding, editing, deleting and reordering rows.
   - [x] test: catch regressions in appointment API creation
+  - [x] feat(consultations): preserve user-defined appointment order
+  - [ ] feat(consultations): enable appointment reordering via API
 - [ ] Add simple role handling (editor and viewer) without SSO, e.g. local accounts.
 
 ### Phase 2: Frontend and live editing

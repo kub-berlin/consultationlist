@@ -18,8 +18,8 @@ test:
 test-only:
 	$(MAKE) test PYTEST_MARKERS="only"
 
-.PHONY: makemigrations
-makemigrations:
+.PHONY: migrations
+migrations:
 	cd backend && CONSULTATIONLIST_ENV_FILE=../.env.dev uv run python manage.py makemigrations
 
 .PHONY: dev
