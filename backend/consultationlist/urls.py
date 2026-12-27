@@ -23,7 +23,9 @@ from consultations import views
 
 # Routers provide an easy way of automatically determining the URL conf.
 router = routers.DefaultRouter()
-router.register(r"appointments", views.ConsultationAppointmentViewSet)
+router.register(
+    "appointment", views.ConsultationAppointmentViewSet, basename="appointment"
+)
 
 # Wire up our API using automatic URL routing.
 # Additionally, we include login URLs for the browsable API.
