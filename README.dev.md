@@ -32,7 +32,8 @@ Keep the test suite small and give new contributors a short guide.
   - [x] test: catch regressions in appointment API creation
   - [x] feat(consultations): preserve user-defined appointment order
   - [x] feat(consultations): enable appointment reordering via API
-- [ ] Add simple role handling (editor and viewer) without SSO, e.g. local accounts.
+- [x] Add role handling for local accounts without SSO. Only members of the `editor` group can edit; other authenticated users are read-only viewers and need no separate group.
+  - [x] feat(consultations): restrict appointment writes to editors
 
 ### Phase 2: Frontend and live editing
 
@@ -50,5 +51,5 @@ Keep the test suite small and give new contributors a short guide.
 
 ### Phase 4: SSO and future improvements
 
-- [ ] Add SSO authentication and map users to the editor and viewer roles.
+- [ ] Add SSO authentication and map authorized editors to the `editor` group. Other users who can sign in remain read-only viewers.
 - [ ] Optionally add an admin role for changing the table structure in the frontend.
