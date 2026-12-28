@@ -3,20 +3,36 @@ ruff:
 	cd backend && uv run ruff format
 	cd backend && uv run ruff check --fix
 
-.PHONY: lint
-lint:
+.PHONY: backend-lint
+backend-lint:
 	cd backend && uv run ruff format --check .
 	cd backend && uv run ruff check .
 
-PYTEST_MARKERS ?= not wip
-.PHONY: test
-test:
-	cd backend && uv sync --group test
-	cd backend && CONSULTATIONLIST_ENV_FILE=../.env.test uv run pytest -m "$(PYTEST_MARKERS)" -s || test $$? -eq 5
+.PHONY: frontend-lint
+frontend-lint:
+	npm --prefix frontend run lint:check
 
-.PHONY: test-only
-test-only:
-	$(MAKE) test PYTEST_MARKERS="only"
+.PHONY: frontend-test
+frontend-test:
+	npm --prefix frontend run test:unit
+
+.PHONY: frontend-build
+frontend-build:
+	npm --prefix frontend run build
+
+.PHONY: pre-commit
+pre-commit:
+	$(MAKE) backend-lint backend-test frontend-lint frontend-build frontend-test
+
+PYTEST_MARKERS ?= not wip
+.PHONY: backend-test
+backend-test:
+	cd backend && uv sync --group test
+	cd backend && CONSULTATIONLIST_ENV_FILE=../.env.test uv run pytest -m "$(PYTEST_MARKERS)" -s
+
+.PHONY: backend-test-only
+backend-test-only:
+	$(MAKE) backend-test PYTEST_MARKERS="only"
 
 .PHONY: migrations
 migrations:

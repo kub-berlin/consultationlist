@@ -31,7 +31,12 @@ production. Editor/viewer permissions and the editing lock are not implemented.
 
 Run the following commands from the repository root unless stated otherwise.
 
-Run `make install-hooks` once per clone to enable the shared Git hooks, including frontend pre-commit checks.
+Run `make install-hooks` once per clone to enable the shared Git hooks.
+Before committing, the hook runs `make pre-commit`: backend lint and tests,
+and frontend lint, build/type-check and tests, matching the CI checks. Install
+backend dependencies with `uv sync --locked` in `backend/` and frontend
+dependencies with `npm ci --prefix frontend` first; use Node 24 to match CI.
+The hook checks the working tree, which can differ from the staged commit.
 
 ### Configuration and startup
 
@@ -89,13 +94,23 @@ the container receives the new files and applies them at startup.
 From the repository root:
 
 ```sh
-make lint  # Check formatting and lint rules
+make backend-lint  # Check backend formatting and lint rules
 make ruff  # Format and apply lint fixes
-make test  # Run pytest with .env.test
+make backend-test  # Run pytest with .env.test
 make makemigrations  # Create migrations locally using .env.dev
 ```
 
-The default test target excludes tests marked `wip` and treats no tests collected
-as success. `make test-only` runs tests marked `only`.
+The default test target excludes tests marked `wip`. `make backend-test-only` runs tests
+marked `only`. Both fail if no tests are selected.
 
-GitHub Actions runs `make lint` and `make test` on pushes and pull requests.
+For frontend checks, install dependencies once with `npm ci --prefix frontend`,
+then run these commands from the repository root:
+
+```sh
+make frontend-lint
+make frontend-test
+make frontend-build  # Includes type-checking
+```
+
+GitHub Actions runs backend lint and tests, plus frontend lint, build,
+type-checking and unit tests, on pushes and pull requests.

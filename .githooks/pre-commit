@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec npm --prefix frontend run pre-commit
+exec make pre-commit

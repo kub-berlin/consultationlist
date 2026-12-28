@@ -40,8 +40,8 @@ Keep the test suite small and give new contributors a short guide.
 #### Phase 2.1: Frontend and staging
 
 - [ ] Build the read-only table for viewers and the editable table for editors, including row sorting. Use the existing API and add an Edit button; for now, saves are immediately visible to viewers.
-  - [ ] chore(frontend): establish a runnable foundation for the appointment UI — Set up Vue 3, TypeScript, Pinia, plain CSS and Vitest.
-  - [ ] ci(frontend): catch frontend regressions from the first increment — Add Vitest and `vue-tsc --noEmit` to CI as soon as the frontend foundation exists.
+  - [x] chore(frontend): establish a runnable foundation for the appointment UI — Set up Vue 3, TypeScript, Pinia, plain CSS and Vitest.
+  - [x] ci: catch backend and frontend regressions before changes land — Add Vitest and `vue-tsc --noEmit` to CI as soon as the frontend foundation exists.
   - [ ] feat(appointments): centralize saved rows for a consistent table state — Define appointment types and a store populated with fictional JSON fixtures, without API calls.
   - [ ] chore(frontend): make fictional appointments reusable for local UI testing — Share the deterministic frontend JSON dataset with Vitest and add explicit development-only fixture mode, enabled with `VITE_USE_FIXTURES=true npm run dev`. Initialize Pinia from a clone, show a "Demo data — saves are in memory" banner and provide a development-only viewer/editor switch. Bypass real API calls in this mode; never silently substitute fixtures after an API failure. Keep fixture mode out of production and its data separate from the real-account localStorage cache.
   - [ ] feat(appointments): let viewers read the consultation schedule — Render the fixed columns in an accessible read-only table, including an empty state.
