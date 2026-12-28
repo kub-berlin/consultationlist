@@ -56,26 +56,16 @@ def test_create_new_appointment(api_client_editor):
 
 
 @pytest.mark.django_db
-def test_reorder_appointments(api_client_editor):
-    create_batch_appointments(4)
-    ids = list(ConsultationAppointment.objects.values_list("id", flat=True))
+def test_manual_ordering_is_not_exposed(api_client_editor):
+    create_batch_appointments(1)
     response = api_client_editor.get(reverse("appointment-list"))
     assert response.status_code == 200
-    assert [row["id"] for row in response.json()] == ids
-    assert [row["position"] for row in response.json()] == list(
-        range(1, ConsultationAppointment.objects.count() + 1)
-    )
-    reordered_ids = [ids[2], ids[1], ids[3], ids[0]]
+    assert "position" not in response.json()[0]
+
     response = api_client_editor.put(
-        reverse("appointment-order"), {"ids": reordered_ids}, format="json"
+        "/api/v1/appointment/order/", {"ids": []}, format="json"
     )
-    assert response.status_code == 200
-    response = api_client_editor.get(reverse("appointment-list"))
-    assert response.status_code == 200
-    assert [row["id"] for row in response.json()] == reordered_ids
-    assert [row["position"] for row in response.json()] == list(
-        range(1, ConsultationAppointment.objects.count() + 1)
-    )
+    assert response.status_code == 404
 
 
 @pytest.mark.django_db
