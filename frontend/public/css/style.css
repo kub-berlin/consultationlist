@@ -1,0 +1,25 @@
+
+:root {
+  --color-bg: #f7faf9;
+  --color-surface: #fff;
+  --color-text: #243432;
+  --color-text-muted: #526560;
+  --color-header: #e6f0ee;
+  --color-row-alt: #f3f8f6;
+  --color-row-hover: #eaf3f0;
+  --color-border: #d5e2de;
+  --color-brand: #005c5e;
+  --color-brand-hover: #003738;
+  --color-warning-bg: #fff4d6;
+  --color-warning-text: #704b00;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: var(--color-bg);
+  margin: 2rem;
+  color: var(--color-text)
+}

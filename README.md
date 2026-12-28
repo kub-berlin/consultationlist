@@ -31,6 +31,8 @@ production. Editor/viewer permissions and the editing lock are not implemented.
 
 Run the following commands from the repository root unless stated otherwise.
 
+Run `make install-hooks` once per clone to enable the shared Git hooks, including frontend pre-commit checks.
+
 ### Configuration and startup
 
 The checked-in `.env.dev` contains development-only settings. Compose injects

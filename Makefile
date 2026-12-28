@@ -26,3 +26,7 @@ migrations:
 dev:
 	docker compose -f docker-compose.dev.yml up --build --watch --force-recreate
 	docker compose -f docker-compose.dev.yml down
+
+.PHONY: install-hooks
+install-hooks:
+	git config --local core.hooksPath .githooks
