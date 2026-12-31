@@ -17,6 +17,7 @@ const appointmentFields = {
 
 <template>
   <h2>Rechtsberatungstermine</h2>
+  <p v-if="store.isDemo === true" class="demo-banner">Demo data — saves are in memory</p>
   <div
     v-if="store.appointments.length > 0"
     class="table-scroll"
@@ -50,7 +51,7 @@ const appointmentFields = {
   <p v-else>Keine Termine</p>
 </template>
 
-<style lang="css">
+<style lang="css" scoped>
 .table-scroll {
   overflow-x: auto;
 }
@@ -71,5 +72,10 @@ const appointmentFields = {
 }
 .appointment-table tbody tr:nth-child(even) {
   background-color: var(--color-row-alt);
+}
+.demo-banner {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  padding: 20px;
 }
 </style>
