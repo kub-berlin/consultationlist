@@ -5,15 +5,10 @@
 We are starting a new project here to do the following:
 
 1. **Consultation table:** We create a table for KuB's daily business of managing legal consultation appointments. The table structure can be hardcoded at first, so it does not need to be changeable in the frontend for now. In the future, we could add an admin user who can change the table structure in the frontend if needed.
-2. **Editor role:** An editor can add, edit and delete rows. The frontend sorts appointments by date, time and consultant name; changing those fields updates their display order.
+2. **Editor role:** An editor can add, edit and delete rows. Each row is saved or cancelled independently; saved changes are immediately available to viewers. A consultant cannot have two appointments with the same date and start time. The frontend sorts appointments by date, consultant name and time; changing those fields updates their display order.
 3. **Viewer role:** A viewer has view-only permissions.
 4. **Authentication:** Later we want to add SSO authentication.
-5. **Concurrent editing:** Several devices can be logged in with the same user account. The simplest workflow for now:
-   - The user on one device enters the edit mode.
-   - All other devices see a message that the edit mode is already active and temporarily not available.
-   - Changes are synced live and are visible to all editors on different devices.
-   - The edit mode is left after 30 seconds of inactivity.
-   - Viewers see the changes only after the editor has left the edit mode.
+5. **Concurrent editing:** Several devices can be logged in with the same user account. There is no list-wide edit mode or lock. If someone changes a row before another editor saves it, the later editor must review the conflict rather than overwrite the newer change. Open tables refresh after saved changes.
 
 See the [developer README](./README.dev.md) for the technology stack, testing and implementation plan.
 
@@ -21,7 +16,7 @@ See the [developer README](./README.dev.md) for the technology stack, testing an
 
 The current setup runs the Django backend and nginx; the Vue frontend is not
 implemented yet. Use fictional data only, and do not use this configuration in
-production. Editor/viewer permissions and the editing lock are not implemented.
+production. The planned frontend editing workflow is not implemented yet.
 
 ### Prerequisites
 
