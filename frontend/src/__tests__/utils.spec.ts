@@ -1,14 +1,80 @@
-import { describe, expect, it } from 'vitest'
-import { dateConverter, timeConverter } from '@/utils.ts'
+import { beforeEach, describe, expect, it } from 'vitest'
+import {
+  ISODateToGerman,
+  timeConverter,
+  copyObjects,
+  sortConsultationAppointments,
+} from '@/utils.ts'
+import { testAppointments } from '@/fixtures'
+import type { ConsultationAppointment } from '@/types'
 
-describe('dateConverter', () => {
-  it('convert iso date to german format for UI', () => {
-    expect(dateConverter('2026-12-21')).toBe('21.12.2026')
+describe('ISODateToGerman', () => {
+  it('convert ISO date to german format for UI', () => {
+    expect(ISODateToGerman('2026-12-21')).toBe('21.12.2026')
   })
 })
 
 describe('timeConverter', () => {
-  it('convert iso time HH:MM', () => {
+  it('convert ISO time to HH:MM', () => {
     expect(timeConverter('09:45:00')).toBe('09:45')
+  })
+})
+
+describe('sortConsultationAppointments', () => {
+  let appointments: ConsultationAppointment[] = []
+  beforeEach(() => {
+    appointments = copyObjects(testAppointments.slice(0, 3))
+  })
+  it('orders by date', () => {
+    const data = ['2023-01-01', '2022-11-09', '2022-12-31'] as const
+    appointments = appointments.map((appointment, index) => ({
+      ...appointment,
+      date: data[index]!,
+    }))
+    const sorted = sortConsultationAppointments(appointments)
+    expect(sorted.map((appointment) => appointment.date)).toEqual([
+      '2022-11-09',
+      '2022-12-31',
+      '2023-01-01',
+    ])
+  })
+  it('orders by consultant when date match', () => {
+    const data = [
+      ['2022-12-01', 'Clara'],
+      ['2022-11-09', 'Alfons'],
+      ['2022-12-01', 'Alfons'],
+    ] as const
+    appointments = appointments.map((appointment, index) => ({
+      ...appointment,
+      date: data[index]![0]!,
+      consultant: data[index]![1]!,
+    }))
+    const sorted = sortConsultationAppointments(appointments)
+    expect(sorted.map((appointment) => [appointment.date, appointment.consultant])).toEqual([
+      ['2022-11-09', 'Alfons'],
+      ['2022-12-01', 'Alfons'],
+      ['2022-12-01', 'Clara'],
+    ])
+  })
+  it('orders by time when date and consultant match', () => {
+    const data = [
+      ['2022-12-01', 'Clara', '10:00:00'],
+      ['2022-11-09', 'Alfons', '10:00:00'],
+      ['2022-12-01', 'Clara', '09:00:00'],
+    ] as const
+    appointments = appointments.map((appointment, index) => ({
+      ...appointment,
+      date: data[index]![0]!,
+      consultant: data[index]![1]!,
+      time: data[index]![2],
+    }))
+    const sorted = sortConsultationAppointments(appointments)
+    expect(
+      sorted.map((appointment) => [appointment.date, appointment.consultant, appointment.time]),
+    ).toEqual([
+      ['2022-11-09', 'Alfons', '10:00:00'],
+      ['2022-12-01', 'Clara', '09:00:00'],
+      ['2022-12-01', 'Clara', '10:00:00'],
+    ])
   })
 })
