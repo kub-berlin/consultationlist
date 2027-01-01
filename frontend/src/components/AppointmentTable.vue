@@ -1,18 +1,8 @@
 <script lang="ts" setup>
-import type { ConsultationAppointment } from '@/types'
-import { ISODateToGerman, timeConverter } from '@/utils'
 import { useConsultationAppointment } from '@/stores/consultationAppointment'
 const store = useConsultationAppointment()
-const appointmentFields = {
-  date: 'Datum',
-  time: 'Uhrzeit',
-  consultant: 'Berater*in',
-  advice_seeker: 'Ratsuchende*r',
-  language: 'Sprache',
-  first_time: 'Erstes Mal',
-  concern: 'Anliegen',
-  comment: 'Kommentar',
-} satisfies Record<Exclude<keyof ConsultationAppointment, 'id'>, string>
+import AppointmentTableRow from '@/components/AppointmentTableRow.vue'
+import { appointmentFields } from '@/shared'
 </script>
 
 <template>
@@ -33,25 +23,19 @@ const appointmentFields = {
         </tr>
       </thead>
       <tbody>
-        <tr v-for="(appointment, index) in store.sortedAppointments" :key="appointment.id">
-          <td>{{ index + 1 }}</td>
-          <td v-for="(_, key) in appointmentFields" :key="key">
-            {{
-              key === 'date'
-                ? ISODateToGerman(appointment[key])
-                : key === 'time'
-                  ? timeConverter(appointment[key])
-                  : appointment[key]
-            }}
-          </td>
-        </tr>
+        <AppointmentTableRow
+          v-for="(appointment, index) in store.sortedAppointments"
+          :key="appointment.id"
+          :appointment
+          :index
+        />
       </tbody>
     </table>
   </div>
   <p v-else>Keine Termine</p>
 </template>
 
-<style lang="css" scoped>
+<style lang="css">
 .table-scroll {
   overflow-x: auto;
 }
