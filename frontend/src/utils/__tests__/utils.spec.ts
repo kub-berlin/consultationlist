@@ -1,22 +1,23 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
-  ISODateToGerman,
-  timeConverter,
+  ISODateToUI,
+  ISOTimeToUI,
   copyObjects,
   sortConsultationAppointments,
-} from '@/utils.ts'
+  toAppointmentUI,
+} from '@/utils/appointments'
 import { testAppointments } from '@/fixtures'
 import type { ConsultationAppointment } from '@/types'
 
 describe('ISODateToGerman', () => {
   it('convert ISO date to german format for UI', () => {
-    expect(ISODateToGerman('2026-12-21')).toBe('21.12.2026')
+    expect(ISODateToUI('2026-12-21')).toBe('21.12.2026')
   })
 })
 
 describe('timeConverter', () => {
   it('convert ISO time to HH:MM', () => {
-    expect(timeConverter('09:45:00')).toBe('09:45')
+    expect(ISOTimeToUI('09:45:00')).toBe('09:45')
   })
 })
 
@@ -76,5 +77,20 @@ describe('sortConsultationAppointments', () => {
       ['2022-12-01', 'Clara', '09:00:00'],
       ['2022-12-01', 'Clara', '10:00:00'],
     ])
+  })
+})
+
+describe('appointmentToUI', () => {
+  let appointment: ConsultationAppointment
+  beforeEach(() => {
+    appointment = copyObjects(testAppointments.slice(0, 1))[0]!
+  })
+  it('converts date', () => {
+    appointment.date = '2025-12-01'
+    expect(toAppointmentUI(appointment).date).toEqual('01.12.2025')
+  })
+  it('converts time', () => {
+    appointment.time = '10:45:00'
+    expect(toAppointmentUI(appointment).time).toEqual('10:45')
   })
 })

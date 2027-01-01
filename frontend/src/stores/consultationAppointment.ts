@@ -2,7 +2,7 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import type { ConsultationAppointment } from '@/types'
 import { testAppointments } from '@/fixtures'
-import { copyObjects, sortConsultationAppointments } from '@/utils'
+import { copyObjects, sortConsultationAppointments, toAppointmentUI } from '@/utils/appointments'
 const isDemo = ref<boolean>(import.meta.env.DEV && import.meta.env.VITE_DEMO_MODE === 'true')
 
 export const useConsultationAppointment = defineStore('consultationAppointment', () => {
@@ -10,8 +10,8 @@ export const useConsultationAppointment = defineStore('consultationAppointment',
     isDemo.value ? testAppointments.map((appointment) => ({ ...appointment })) : [],
   )
 
-  const sortedAppointments = computed(() => {
-    return sortConsultationAppointments(copyObjects(appointments.value))
+  const appointmentsUI = computed(() => {
+    return sortConsultationAppointments(copyObjects(appointments.value)).map(toAppointmentUI)
   })
-  return { appointments, sortedAppointments, isDemo }
+  return { appointments, appointmentsUI, isDemo }
 })

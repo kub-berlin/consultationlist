@@ -9,7 +9,7 @@ import { appointmentFields } from '@/shared'
   <h2>Rechtsberatungstermine</h2>
   <p v-if="store.isDemo === true" class="demo-banner">Demo data — saves are in memory</p>
   <div
-    v-if="store.appointments.length > 0"
+    v-if="store.appointmentsUI.length > 0"
     class="table-scroll"
     tabindex="0"
     role="region"
@@ -24,8 +24,8 @@ import { appointmentFields } from '@/shared'
       </thead>
       <tbody>
         <AppointmentTableRow
-          v-for="(appointment, index) in store.sortedAppointments"
-          :key="appointment.id"
+          v-for="(appointment, index) in store.appointmentsUI"
+          :key="appointment.uiKey"
           :appointment
           :index
         />

@@ -1,24 +1,22 @@
 <script setup lang="ts">
-import { appointmentFields } from '@/shared'
-import type { ConsultationAppointment } from '@/types'
-import { ISODateToGerman, timeConverter } from '@/utils'
+import type { ConsultationAppointmentUI } from '@/types'
+import { computed } from 'vue'
 
 const { appointment, index } = defineProps<{
-  appointment: ConsultationAppointment
+  appointment: ConsultationAppointmentUI
   index: number
 }>()
+
+const row = computed(() => {
+  const { uiKey, ...rest } = appointment
+  return rest
+})
 </script>
 <template>
   <tr>
     <td>{{ index + 1 }}</td>
-    <td v-for="(_, key) in appointmentFields" :key="key">
-      {{
-        key === 'date'
-          ? ISODateToGerman(appointment[key])
-          : key === 'time'
-            ? timeConverter(appointment[key])
-            : appointment[key]
-      }}
+    <td v-for="(field, key) in row" :key="key">
+      {{ field }}
     </td>
   </tr>
 </template>
