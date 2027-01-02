@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, readonly, ref } from 'vue'
 import { defineStore } from 'pinia'
 import type { ConsultationAppointment } from '@/types'
 import { testAppointments } from '@/fixtures'
@@ -13,5 +13,13 @@ export const useConsultationAppointment = defineStore('consultationAppointment',
   const appointmentsUI = computed(() => {
     return sortConsultationAppointments(copyObjects(appointments.value)).map(toAppointmentUI)
   })
-  return { appointments, appointmentsUI, isDemo }
+
+  const userIsEditor = ref(false)
+
+  return {
+    appointments,
+    appointmentsUI,
+    isDemo,
+    userIsEditor: isDemo.value === true ? userIsEditor.value : readonly(userIsEditor),
+  }
 })

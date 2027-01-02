@@ -1,17 +1,24 @@
 
 :root {
-  --color-bg: #f7faf9;
+  --color-primary: #00645f;
+  --color-secondary: #004d49;
+  --color-accent: #287c73;
+  --color-mute: #697c7a;
+  --color-positive: #276344;
+  --color-negative: #a53d36;
+  --color-info: #e9efdc;
+  --color-info-text: #174e4a;
+  --color-warning: #fff1d2;
+  --color-warning-text: #694500;
+
+  --color-bg: #f4f8f6;
   --color-surface: #fff;
-  --color-text: #243432;
-  --color-text-muted: #5f6a67;
-  --color-header: #a4cfc6;
-  --color-row-alt: #bbc2d1;
-  --color-row-hover: #eaf3f0;
-  --color-border: #d5e2de;
-  --color-brand: #005c5e;
-  --color-brand-hover: #003738;
-  --color-warning-bg: #fff4d6;
-  --color-warning-text: #704b00;
+  --color-text: #1d3834;
+  --color-text-muted: #becac7;
+  --color-border: #b6d2cb;
+  --color-header: #c1dfd7;
+  --color-row-alt: #eaf4f0;
+  --color-row-hover: #dceee8;
 }
 *, *::before, *::after {
   box-sizing: border-box;
@@ -22,4 +29,33 @@ body {
   background-color: var(--color-bg);
   margin: 2rem;
   color: var(--color-text)
+}
+
+.btn {
+  border: 0.25px solid gray;
+  border-radius: 12px;
+  padding: 5px 7px;
+  margin: 3px;
+  background-color: var(--color-header);
+  color: var(--color-text);
+}
+
+.btn--edit {
+  background-color: var(--color-primary);
+  color: var(--color-info);
+}
+
+.btn--disabled-edit {
+  background-color: var(--color-mute);
+  color: var(--color-text-muted);
+}
+
+.btn--save {
+  background-color: var(--color-negative);
+  color: var(--color-surface);
+}
+
+.btn--cancel {
+  background-color: var(--color-info);
+  color: var(--color-text);
 }

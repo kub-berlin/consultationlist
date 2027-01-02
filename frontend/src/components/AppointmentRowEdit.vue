@@ -7,6 +7,8 @@ const { appointment, index } = defineProps<{
   index: number
 }>()
 
+const emit = defineEmits<{ isEditingRowKey: [key: null] }>()
+
 const row = computed(() => {
   const { uiKey, ...rest } = appointment
   return rest
@@ -14,9 +16,20 @@ const row = computed(() => {
 </script>
 <template>
   <tr>
+    <td>
+      <div class="actions">
+        <button class="btn btn--save">save</button>
+        <button class="btn btn--cancel" @click="emit('isEditingRowKey', null)">cancel</button>
+      </div>
+    </td>
     <td>{{ index + 1 }}</td>
     <td v-for="(field, key) in row" :key="key">
       {{ field }}
     </td>
   </tr>
 </template>
+<style lang="css" scoped>
+.actions button {
+  display: block;
+}
+</style>

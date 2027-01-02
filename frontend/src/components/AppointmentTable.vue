@@ -1,13 +1,21 @@
 <script lang="ts" setup>
 import { useConsultationAppointment } from '@/stores/consultationAppointment'
 const store = useConsultationAppointment()
-import AppointmentTableRow from '@/components/AppointmentTableRow.vue'
+import AppointmentRow from '@/components/AppointmentRow.vue'
 import { appointmentFields } from '@/shared'
+import { ref } from 'vue'
+import AppointmentRowEdit from './AppointmentRowEdit.vue'
+const isEditingRowKey = ref<string | null>(null)
 </script>
 
 <template>
   <h2>Rechtsberatungstermine</h2>
-  <p v-if="store.isDemo === true" class="demo-banner">Demo data — saves are in memory</p>
+  <div v-if="store.isDemo === true">
+    <p class="demo-banner">Demo data — saves are in memory</p>
+    <button class="btn" @click="store.userIsEditor = !store.userIsEditor">
+      {{ store.userIsEditor ? 'Viewer' : 'Editor' }}
+    </button>
+  </div>
   <div
     v-if="store.appointmentsUI.length > 0"
     class="table-scroll"
@@ -18,17 +26,27 @@ import { appointmentFields } from '@/shared'
     <table class="appointment-table">
       <thead>
         <tr>
-          <th scope="col"></th>
+          <th v-if="store.userIsEditor"></th>
+          <th></th>
           <th scope="col" v-for="field in appointmentFields" :key="field">{{ field }}</th>
         </tr>
       </thead>
       <tbody>
-        <AppointmentTableRow
-          v-for="(appointment, index) in store.appointmentsUI"
-          :key="appointment.uiKey"
-          :appointment
-          :index
-        />
+        <template v-for="(appointment, index) in store.appointmentsUI" :key="appointment.uiKey">
+          <AppointmentRowEdit
+            v-if="store.userIsEditor && isEditingRowKey === appointment.uiKey"
+            :appointment
+            :index
+            @is-editing-row-key="isEditingRowKey = $event"
+          />
+          <AppointmentRow
+            v-else
+            :appointment
+            :index
+            :disable="isEditingRowKey !== null"
+            @is-editing-row-key="isEditingRowKey = $event"
+          />
+        </template>
       </tbody>
     </table>
   </div>
@@ -42,10 +60,11 @@ import { appointmentFields } from '@/shared'
 .appointment-table {
   width: 70rem;
   border-collapse: collapse;
+  background-color: var(--color-surface);
 }
 .appointment-table td,
 .appointment-table th {
-  border: 1px solid;
+  border: 1px solid var(--color-border);
   padding: 2px 0.5rem;
   text-align: start;
   vertical-align: top;
@@ -58,7 +77,7 @@ import { appointmentFields } from '@/shared'
   background-color: var(--color-row-alt);
 }
 .demo-banner {
-  background-color: var(--color-warning-bg);
+  background-color: var(--color-warning);
   color: var(--color-warning-text);
   padding: 20px;
 }
